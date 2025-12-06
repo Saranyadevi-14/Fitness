@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Vibeygifty</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/header.css">
+  <style>
+    :root { --primary:#FF3B30; --bg:#f7f8fc; }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:'Open Sans',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+      background:var(--bg);color:#111;
+    }
+    .wrapper{
+      max-width:980px;margin:40px auto 60px;padding:0 16px;
+      display:grid;grid-template-columns:230px 1fr;gap:40px;
+    }
+    .menu{display:flex;flex-direction:column;gap:16px;}
+    .menu-btn{
+      padding:12px 14px;border-radius:8px;border:1px solid #ddd;
+      background:#fff;cursor:pointer;font-size:14px;text-align:center;
+      box-shadow:0 6px 16px rgba(0,0,0,0.08);
+    }
+    .menu-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+    .content-header{margin-bottom:24px;}
+    .content-header h1{font-size:22px;}
+    .logout-box{margin-top:20px;text-align:left;font-size:14px;}
+    .logout-box h2{font-size:18px;margin-bottom:12px;}
+    .logout-btn{
+      margin-top:18px;padding:9px 24px;border-radius:999px;border:none;
+      background:var(--primary);color:#fff;cursor:pointer;font-size:13px;
+    }
+    @media(max-width:800px){.wrapper{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container-fluid py-2">
+        <a class="navbar-brand" href="#">
+            <img src="images/logo.jpg" alt="logo" class="logo-img">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="programs.html">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tracking.html">Tracking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="subscriptions.html">Subscriptions</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link " href="contact.html">Contact us</a></li>
+                </ul>
+
+            <!-- Search -->
+            <form class="d-flex mx-lg-4 search-box" style="min-width:290px;">
+                <input class="form-control me-2" type="search" placeholder="Search">
+                <button class="icon-btn" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+
+            <!-- Icons -->
+            <div id="user-section" class="d-flex align-items-center ms-3" style="position:relative;">
+                <img src="images/profile.png" id="profile-icon" class="profile-img" alt="Profile">
+                <button class="icon-btn" id="wishlist-btn"><i class="bi bi-heart"></i></button>
+                <button class="icon-btn" id="notify-btn"><i class="bi bi-bell"></i></button>
+            </div>
+
+        </div>
+    </div>
+</nav>
+<div id="notification-popup">
+    <span><b>program Notification Message</b> <br>
+       1. New Program Available <br>New program Alert! <br>Advanced fitneswellness Techniques is now live. Strat Learning.</span>
+    <button class="icon-btn" onclick="hideNotification()">✖️</button>
+</div>
+
+<div class="profile-dropdown" id="profile-dropdown">
+    <div class="dropdown-header">My Accounts</div>
+        <a href="personal.html">Personal Information</a>
+        <a href="myprogram.html">My Program</a>
+        <a href="password.html">Password Manager</a>
+        <a href="logout.html" id="logout-btn">Logout</a>
+</div>
+<div class="wrapper">
+  <!-- LEFT MENU -->
+    <aside class="menu">
+    <button class="menu-btn active" onclick="location.href='personal.html'">Personal Information</button>
+    <button class="menu-btn" onclick="location.href='myprogram.html'">My Program</button>
+    <button class="menu-btn" onclick="location.href='password.html'">Password Manager</button>
+    <button class="menu-btn" onclick="location.href='logout.html'">Logout</button>
+  </aside>
+
+  <!-- RIGHT CONTENT -->
+  <main>
+    <div class="content-header">
+      <h1>My Account</h1>
+    </div>
+
+    <section class="logout-box">
+      <h2>Log Out</h2>
+      <p>Are you sure, you want to log out?</p>
+      <button class="logout-btn" onclick="handleLogout()">Yes,Logout</button>
+    </section>
+  </main>
+</div>
+<footer class="site-footer">
+
+  <!-- Main footer -->
+  <div class="footer-main">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo.jpg" alt="Fitness Center">
+    </div>
+
+    <!-- About -->
+    <div class="footer-col">
+      <h4>About Us</h4>
+      <a href="#">Who We Are</a>
+      <a href="#">Our Mission</a>
+      <a href="#">How It Works</a>
+      <a href="#">Success</a>
+      <a href="#">Courses</a>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Browse</a>
+      <a href="#">Packages</a>
+      <a href="#">Categories</a>
+      <a href="#">Support</a>
+      <a href="#">Blog</a>
+    </div>
+
+    <!-- Feature -->
+    <div class="footer-col">
+      <h4>Feature</h4>
+      <a href="#">HIIT</a>
+      <a href="#">Strength Yoga</a>
+      <a href="#">Cardio</a>
+      <a href="#">Cycling</a>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact & Social</h4>
+      <p>123 saik Street, Chennai, TN</p>
+      <p>+91-7867980-688</p>
+      <p>Fitness@Fitnesscenter.com</p>
+      <div class="footer-contact-img">
+        <img src="images/footer.jpg" alt="Dumbbells">
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Fitness center. All rights reserved.</p>
+    <p>
+      <a href="#">Terms & Conditions</a> | 
+      <a href="#">Privacy Policy</a>
+    </p>
+  </div>
+  <div class="footer-follow">
+    <span class="follow-text">Follow Us On :</span>
+
+    <span class="footer-icon"><i class="bi bi-youtube"></i></span>
+    <span class="footer-icon"><i class="bi bi-google"></i></span>
+    <span class="footer-icon"><i class="bi bi-facebook"></i></span>
+    <span class="footer-icon"><i class="bi bi-twitter"></i></span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/header.js"></script>
+<script>
+  function handleLogout() {
+    alert('Logged out (demo). Redirect to login page here.');
+    // window.location.href = 'login.html';
+  }
+</script>
+
+</body>
+</html>

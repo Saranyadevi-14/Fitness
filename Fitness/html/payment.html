@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Vibeygifty</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/header.css">
+
+  <style>
+    :root {
+      --primary: #FF3B30;
+      --bg: #f7f8fc;
+      --green: #32c766;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: #111;
+    }
+
+    .wrapper {
+      max-width: 1000px;
+      margin: 30px auto 60px;
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 22px;
+      letter-spacing: 0.04em;
+    }
+
+    /* top summary */
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 40px;
+      align-items: flex-start;
+      margin-bottom: 40px;
+    }
+
+    .plan-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+      padding: 20px 26px 22px;
+      text-align: left;
+    }
+
+    .plan-card h2 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .price-line {
+      font-size: 18px;
+      font-weight: 700;
+      color: #2788ff;
+      margin-bottom: 10px;
+    }
+
+    .trial-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 4px;
+      background: #2788ff;
+      color: #fff;
+      font-size: 11px;
+      margin-bottom: 12px;
+    }
+
+    .subscribe-btn-top {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .trainer-text {
+      margin-top: 10px;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .features-list {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 0;
+      font-size: 13px;
+    }
+
+    .features-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 4px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .whats-box {
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .whats-box h3 {
+      font-size: 13px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    /* Payment selection box */
+
+    .payment-select {
+      width: 260px;
+      margin: 0 auto 40px;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .payment-header {
+      padding: 8px 10px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    .payment-body button {
+      width: 100%;
+      padding: 7px 10px;
+      border: none;
+      border-bottom: 1px solid #f1f1f1;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .payment-body button:last-child {
+      border-bottom: none;
+    }
+
+    /* hidden actual form */
+
+    .card-form-wrapper {
+      max-width: 700px;
+      margin: 0 auto;
+      margin-top: 10px;
+      display: none;  /* first screenshot: hidden */
+    }
+
+    .card-form-grid {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+      padding: 24px 28px 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 26px;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .card-form-actions {
+      grid-column: 1 / -1;
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .btn-proceed {
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    @media (max-width: 800px) {
+      .top-grid {
+        grid-template-columns: 1fr;
+      }
+      .card-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container-fluid py-2">
+        <a class="navbar-brand" href="#">
+            <img src="images/logo.jpg" alt="logo" class="logo-img">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="programs.html">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tracking.html">Tracking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="subscriptions.html">Subscriptions</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link " href="contact.html">Contact us</a></li>
+                </ul>
+
+            <!-- Search -->
+            <form class="d-flex mx-lg-4 search-box" style="min-width:290px;">
+                <input class="form-control me-2" type="search" placeholder="Search">
+                <button class="icon-btn" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+
+            <!-- Icons -->
+            <div id="user-section" class="d-flex align-items-center ms-3" style="position:relative;">
+                <img src="images/profile.png" id="profile-icon" class="profile-img" alt="Profile">
+                <button class="icon-btn" id="wishlist-btn"><i class="bi bi-heart"></i></button>
+                <button class="icon-btn" id="notify-btn"><i class="bi bi-bell"></i></button>
+            </div>
+
+        </div>
+    </div>
+</nav>
+<div id="notification-popup">
+    <span><b>program Notification Message</b> <br>
+       1. New Program Available <br>New program Alert! <br>Advanced fitneswellness Techniques is now live. Strat Learning.</span>
+    <button class="icon-btn" onclick="hideNotification()">✖️</button>
+</div>
+
+<div class="profile-dropdown" id="profile-dropdown">
+    <div class="dropdown-header">My Accounts</div>
+        <a href="personal.html">Personal Information</a>
+        <a href="myprogram.html">My Program</a>
+        <a href="password.html">Password Manager</a>
+        <a href="logout.html" id="logout-btn">Logout</a>
+</div>
+<div class="wrapper">
+  <h1>Premium program</h1>
+
+  <!-- TOP: plan summary + whats included -->
+  <section class="top-grid">
+    <div class="plan-card" id="planSummary">
+      <!-- JS fills this if localStorage has data -->
+      <h2>Premium Plan</h2>
+      <div class="price-line">$39/Mon</div>
+      <div class="trial-tag">14 Days Free Trail</div><br>
+      <button class="subscribe-btn-top">Subscribe Now</button>
+
+      <ul class="features-list">
+        <li><span class="dot"></span><span>Access to advanced workouts</span></li>
+        <li><span class="dot"></span><span>Group challenges</span></li>
+        <li><span class="dot"></span><span>All Resources</span></li>
+        <li><span class="dot"></span><span>Nutrition tracking</span></li>
+        <li><span class="dot"></span><span>Trainer support</span></li>
+      </ul>
+
+      <p class="trainer-text">Trainer : Sofiya Thomas</p>
+    </div>
+
+    <div class="whats-box">
+      <h3>Whats:Included</h3>
+      <ul class="features-list">
+        <li><span class="dot"></span><span>Daily Guided Workouts</span></li>
+        <li><span class="dot"></span><span>Nutrition &amp; Meal Plans</span></li>
+        <li><span class="dot"></span><span>Weekly Progress Tracking</span></li>
+        <li><span class="dot"></span><span>Motivational Challenges</span></li>
+        <li><span class="dot"></span><span>Expert Tips &amp; Coaching</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PAYMENT SELECTION BOX -->
+  <section class="payment-select">
+    <div class="payment-header">
+      <span>Payment Selection</span>
+      <span>▴</span>
+    </div>
+    <div class="payment-body">
+      <button data-method="card">Credit card</button>
+      <button data-method="card">Debit card</button>
+      <button data-method="wallet">Google pay</button>
+      <button data-method="upi">UPI</button>
+    </div>
+  </section>
+
+  <!-- CARD FORM (shown after selecting Credit/Debit) -->
+  <section class="card-form-wrapper" id="cardFormWrapper">
+    <div class="card-form-grid">
+      <div class="field">
+        <label>Card Holder Name</label>
+        <input type="text" placeholder="Enter name">
+      </div>
+      <div class="field">
+        <label>Card Number</label>
+        <input type="text" placeholder="XXXX XXXX XXXX XXXX">
+      </div>
+      <div class="field">
+        <label>Expiry Date</label>
+        <input type="text" placeholder="MM/YY">
+      </div>
+      <div class="field">
+        <label>CVV</label>
+        <input type="password" placeholder="XXX">
+      </div>
+
+      <div class="card-form-actions">
+        <button class="btn-proceed">Proceed</button>
+      </div>
+    </div>
+  </section>
+</div>
+<footer class="site-footer">
+
+  <!-- Main footer -->
+  <div class="footer-main">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo.jpg" alt="Fitness Center">
+    </div>
+
+    <!-- About -->
+    <div class="footer-col">
+      <h4>About Us</h4>
+      <a href="#">Who We Are</a>
+      <a href="#">Our Mission</a>
+      <a href="#">How It Works</a>
+      <a href="#">Success</a>
+      <a href="#">Courses</a>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Browse</a>
+      <a href="#">Packages</a>
+      <a href="#">Categories</a>
+      <a href="#">Support</a>
+      <a href="#">Blog</a>
+    </div>
+
+    <!-- Feature -->
+    <div class="footer-col">
+      <h4>Feature</h4>
+      <a href="#">HIIT</a>
+      <a href="#">Strength Yoga</a>
+      <a href="#">Cardio</a>
+      <a href="#">Cycling</a>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact & Social</h4>
+      <p>123 saik Street, Chennai, TN</p>
+      <p>+91-7867980-688</p>
+      <p>Fitness@Fitnesscenter.com</p>
+      <div class="footer-contact-img">
+        <img src="images/footer.jpg" alt="Dumbbells">
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Fitness center. All rights reserved.</p>
+    <p>
+      <a href="#">Terms & Conditions</a> | 
+      <a href="#">Privacy Policy</a>
+    </p>
+  </div>
+  <div class="footer-follow">
+    <span class="follow-text">Follow Us On :</span>
+
+    <span class="footer-icon"><i class="bi bi-youtube"></i></span>
+    <span class="footer-icon"><i class="bi bi-google"></i></span>
+    <span class="footer-icon"><i class="bi bi-facebook"></i></span>
+    <span class="footer-icon"><i class="bi bi-twitter"></i></span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/header.js"></script>
+<script>
+  // If program selected from previous page, show its data
+  (function () {
+    const data = JSON.parse(localStorage.getItem('selectedProgram') || 'null');
+    if (!data) return;
+    const box = document.getElementById('planSummary');
+    box.innerHTML = `
+      <h2>${data.name}</h2>
+      <div class="price-line">${data.price.replace('Rupees','Rs.')}</div>
+      <div class="trial-tag">14 Days Free Trail</div><br>
+      <button class="subscribe-btn-top">Subscribe Now</button>
+      <ul class="features-list">
+        <li><span class="dot"></span><span>Access to advanced workouts</span></li>
+        <li><span class="dot"></span><span>Group challenges</span></li>
+        <li><span class="dot"></span><span>All Resources</span></li>
+        <li><span class="dot"></span><span>Nutrition tracking</span></li>
+        <li><span class="dot"></span><span>Trainer support</span></li>
+      </ul>
+      <p class="trainer-text">Trainer : ${data.trainer}</p>
+    `;
+  })();
+
+  // Payment selection behaviour
+  const cardFormWrapper = document.getElementById('cardFormWrapper');
+  document.querySelectorAll('.payment-body button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const method = btn.dataset.method;
+      if (method === 'card') {
+        cardFormWrapper.style.display = 'block';   // second screenshot state
+      } else {
+        cardFormWrapper.style.display = 'none';   // simple demo for other methods
+        alert('Redirect to ' + method.toUpperCase() + ' gateway (demo)');
+      }
+    });
+  });
+
+  // Proceed button fake action
+  document.querySelector('.btn-proceed').addEventListener('click', () => {
+    alert('Payment processing demo – integrate real gateway here.');
+  });
+</script>
+
+</body>
+</html>

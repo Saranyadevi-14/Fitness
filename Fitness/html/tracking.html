@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Vibeygifty</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/header.css">
+<style>
+    h2, h3 {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* HEADER TITLE */
+    .heading {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 35px;
+        font-weight: bold;
+    }
+
+    /* IMAGE */
+    .top-image {
+        width: 50%;
+        align-items: center;
+        margin: auto;
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    .top-image img {
+        width: 90%;
+        border-radius: 10px;
+    }
+
+    /* RADIO GROUP WRAPPER */
+    .radio-section {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+        margin: 30px 0;
+    }
+
+    .radio-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 22px;
+    }
+
+    /* CONTENT SECTION */
+    .content-wrapper {
+        width: 90%;
+        margin: auto;
+        margin-top: 20px;
+        line-height: 1.7;
+    }
+
+    .progress-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        gap: 20px;
+    }
+
+    .left-content {
+        width: 60%;
+    }
+
+    .right-chart {
+        width: 15%;
+        padding: 20px;
+        border-radius: 10px;
+        background: #f7f7f7;
+        text-align: center;
+    }
+    .chart-placeholder {
+        margin-top: 15px;
+        height: 180px;
+        background: #ddd;
+        border-radius: 10px;
+    }
+
+    ul {
+        padding-left: 20px;
+        font-size: 20px;
+    }
+@media (max-width: 992px) {
+
+    .heading {
+        font-size: 30px;
+    }
+
+    .top-image {
+        width: 70%;
+    }
+
+    .radio-section {
+        gap: 25px;
+    }
+
+    .radio-item {
+        font-size: 20px;
+    }
+
+    .content-wrapper {
+        width: 95%;
+    }
+
+    .progress-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .left-content {
+        width: 90%;
+    }
+
+    .right-chart {
+        width: 40%;
+        margin-top: 20px;
+    }
+}
+@media (max-width: 576px) {
+
+    .heading {
+        font-size: 26px;
+        margin-top: 15px;
+    }
+
+    .top-image {
+        width: 100%;
+    }
+    .top-image img {
+        width: 95%;
+    }
+
+    .radio-section {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .radio-item {
+        font-size: 18px;
+        justify-content: center;
+    }
+
+    .content-wrapper {
+        width: 95%;
+        font-size: 16px;
+    }
+
+    .progress-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .left-content {
+        width: 100%;
+    }
+
+    .right-chart {
+        width: 80%;
+        padding: 15px;
+    }
+
+    ul {
+        font-size: 18px;
+    }
+}
+
+</style>
+
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container-fluid py-2">
+        <a class="navbar-brand" href="#">
+            <img src="images/logo.jpg" alt="logo" class="logo-img">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="programs.html">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="tracking.html">Tracking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="subscriptions.html">Subscriptions</a></li>
+                    <li class="nav-item"><a class="nav-link " href="blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link " href="contact.html">Contact us</a></li>
+                </ul>
+
+            <!-- Search -->
+            <form class="d-flex mx-lg-4 search-box" style="min-width:290px;">
+                <input class="form-control me-2" type="search" placeholder="Search">
+                <button class="icon-btn" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+
+            <!-- Icons -->
+            <div id="user-section" class="d-flex align-items-center ms-3" style="position:relative;">
+                <img src="images/profile.png" id="profile-icon" class="profile-img" alt="Profile">
+                <button class="icon-btn" id="wishlist-btn"><i class="bi bi-heart"></i></button>
+                <button class="icon-btn" id="notify-btn"><i class="bi bi-bell"></i></button>
+            </div>
+
+        </div>
+    </div>
+</nav>
+<div id="notification-popup">
+    <span><b>program Notification Message</b> <br>
+       1. New Program Available <br>New program Alert! <br>Advanced fitneswellness Techniques is now live. Strat Learning.</span>
+    <button class="icon-btn" onclick="hideNotification()">✖️</button>
+</div>
+
+<div class="profile-dropdown" id="profile-dropdown">
+    <div class="dropdown-header">My Accounts</div>
+        <a href="personal.html">Personal Information</a>
+        <a href="myprogram.html">My Program</a>
+        <a href="password.html">Password Manager</a>
+        <a href="logout.html" id="logout-btn">Logout</a>
+</div>
+<!-- PAGE TITLE -->
+<h2 class="heading">Weekly progress tracking</h2>
+
+<!-- IMAGE -->
+<div class="top-image">
+    <img src="images/program2.jpg" alt="">
+</div>
+
+<!-- RADIO BUTTON SELECTION -->
+<div class="radio-section">
+
+    <label class="radio-item">
+        <input type="radio" name="feature" value="daily.html">
+        Daily Guided Workouts
+    </label>
+
+    <label class="radio-item">
+        <input type="radio" name="feature" value="nutrition.html">
+        Nutrition & Meal Plans
+    </label>
+
+    <label class="radio-item">
+        <input type="radio" name="feature" value="weekly.html" checked>
+        Weekly Progress Tracking
+    </label>
+
+    <label class="radio-item">
+        <input type="radio" name="feature" value="motivation.html">
+        Motivational Challenges
+    </label>
+
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="content-wrapper">
+
+    <h2>Weekly Progress Tracking</h2>
+
+    <div class="progress-container">
+
+        <!-- LEFT SIDE CONTENT -->
+        <div class="left-content">
+            <h3>Initial Assessment & Goal Setting</h3>
+
+            <ul>
+                <li>Baseline fitness test (strength, endurance, flexibility)</li>
+                <li>Body measurements (weight, BMI, waist/hip ratio)</li>
+                <li>Personalized goal setup (e.g., lose 5kg in 4 weeks)</li>
+            </ul>
+
+            <h3>Performance Milestones</h3>
+
+            <ul>
+                <li>7-day streaks</li>
+                <li>New personal records (e.g., 30-min HIIT nonstop)</li>
+                <li>Nutrition adherence for 5 consecutive days</li>
+            </ul>
+        </div>
+
+        <!-- RIGHT SIDE CHART -->
+        <div class="right-chart">
+            <h3>WEEKLY PROGRESS</h3>
+            <img src="images/program1.jpg">
+        </div>
+
+    </div>
+</div>
+<footer class="site-footer">
+
+  <!-- Main footer -->
+  <div class="footer-main">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo.jpg" alt="Fitness Center">
+    </div>
+
+    <!-- About -->
+    <div class="footer-col">
+      <h4>About Us</h4>
+      <a href="#">Who We Are</a>
+      <a href="#">Our Mission</a>
+      <a href="#">How It Works</a>
+      <a href="#">Success</a>
+      <a href="#">Courses</a>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Browse</a>
+      <a href="#">Packages</a>
+      <a href="#">Categories</a>
+      <a href="#">Support</a>
+      <a href="#">Blog</a>
+    </div>
+
+    <!-- Feature -->
+    <div class="footer-col">
+      <h4>Feature</h4>
+      <a href="#">HIIT</a>
+      <a href="#">Strength Yoga</a>
+      <a href="#">Cardio</a>
+      <a href="#">Cycling</a>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact & Social</h4>
+      <p>123 saik Street, Chennai, TN</p>
+      <p>+91-7867980-688</p>
+      <p>Fitness@Fitnesscenter.com</p>
+      <div class="footer-contact-img">
+        <img src="images/footer.jpg" alt="Dumbbells">
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Fitness center. All rights reserved.</p>
+    <p>
+      <a href="#">Terms & Conditions</a> | 
+      <a href="#">Privacy Policy</a>
+    </p>
+  </div>
+  <div class="footer-follow">
+    <span class="follow-text">Follow Us On :</span>
+
+    <span class="footer-icon"><i class="bi bi-youtube"></i></span>
+    <span class="footer-icon"><i class="bi bi-google"></i></span>
+    <span class="footer-icon"><i class="bi bi-facebook"></i></span>
+    <span class="footer-icon"><i class="bi bi-twitter"></i></span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/header.js"></script>
+<script>
+    const radios = document.querySelectorAll('input[name="feature"]');
+
+    radios.forEach(radio => {
+        radio.addEventListener("change", function () {
+            window.location.href = this.value;
+        });
+    });
+</script>
+
+</body>
+</html>

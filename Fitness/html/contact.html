@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Vibeygifty</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/header.css">
+  <style>
+ :root {
+  --primary: #FF3B30;
+  --bg-light: #f7f8fc;
+  --card-shadow: 0 18px 35px rgba(0, 0, 0, 0.08);
+}
+
+.contact-support {
+  background: #f4f4f6;
+  padding-bottom: 60px;
+}
+.contact-hero img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  display: block;
+}
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  padding: 26px 8vw 10px;
+}
+.address-block {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.address-icon img {
+  width: 40px;
+  height: 40px;
+}
+
+.address-block h4 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.address-block p {
+  margin: 0;
+  font-size: 18px;
+}
+
+.contact-photo img {
+  width: 100%;
+  border-radius: 4px;
+  box-shadow: var(--card-shadow);
+  object-fit: cover;
+}
+
+/* Right */
+
+.follow-block {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+.follow-icon span {
+  font-size: 28px;
+}
+
+.follow-block h4 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.follow-block p {
+  margin: 0;
+  font-size: 18px;
+}
+
+.social-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.social-row img {
+  width: 22px;
+  height: 22px;
+}
+
+/* Help lines */
+
+.help-lines p {
+  margin: 4px 0;
+  font-size: 18px;
+}
+
+.help-lines .line-icon {
+  margin-right: 6px;
+}
+
+/* Bottom text */
+
+.contact-bottom {
+  padding: 10px 8vw 0;
+  text-align: left;
+}
+
+.contact-bottom h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.contact-bottom p {
+  margin: 4px 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.contact-bottom .small {
+  font-size: 18px;
+  color: #666;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .contact-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container-fluid py-2">
+
+        <!-- Brand -->
+        <a class="navbar-brand" href="#">
+            <img src="images/logo.jpg" alt="logo" class="logo-img">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="programs.html">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tracking.html">Tracking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="subscriptions.html">Subscriptions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact us</a></li>
+                </ul>
+
+            <!-- Search -->
+            <form class="d-flex mx-lg-4 search-box" style="min-width:290px;">
+                <input class="form-control me-2" type="search" placeholder="Search">
+                <button class="icon-btn" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+
+            <!-- Icons -->
+            <div id="user-section" class="d-flex align-items-center ms-3" style="position:relative;">
+                <img src="images/profile.png" id="profile-icon" class="profile-img" alt="Profile">
+                <button class="icon-btn" id="wishlist-btn"><i class="bi bi-heart"></i></button>
+                <button class="icon-btn" id="cart-btn"><i class="bi bi-cart"></i></button>
+                <button class="icon-btn" id="notify-btn"><i class="bi bi-bell"></i></button>
+            </div>
+
+        </div>
+    </div>
+</nav>
+<div id="notification-popup">
+    <span><b>Order/Delivery Notifications</b> <br>
+        We offer fast and reliable delivery...</span>
+    <button class="icon-btn" onclick="hideNotification()">✖️</button>
+</div>
+
+<div class="profile-dropdown" id="profile-dropdown">
+    <div class="dropdown-header">My Accounts</div>
+        <a href="personal.html">Personal Information</a>
+        <a href="myprogram.html">My Program</a>
+        <a href="password.html">Password Manager</a>
+        <a href="logout.html" id="logout-btn">Logout</a>
+</div>
+
+<!-- Google Font (once per page) -->
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<section class="contact-support">
+  <!-- Top banner image -->
+  <div class="contact-hero">
+    <img src="images/contact.jpg" alt="Support team">
+  </div>
+
+  <div class="contact-inner">
+    <!-- Left: address + image -->
+    <div class="contact-left">
+      <div class="address-block">
+        <div class="address-icon">
+          <!-- you can use an <img> or font icon here -->
+          <img src="images/contact2.jpg" alt="location">
+        </div>
+        <div>
+          <h4>Address:</h4>
+          <p>123 Creative learn street, Roman City, TX 54321</p>
+        </div>
+      </div>
+
+      <div class="contact-photo">
+        <img src="images/contact3.jpg" alt="Support group">
+      </div>
+    </div>
+
+    <!-- Right: social + text lines -->
+    <div class="contact-right">
+      <div class="follow-block">
+        <div class="follow-icon">
+          <span>👥</span>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <p>[Instagram , Facebook]</p>
+
+          <div class="social-row">
+          <span class="footer-icon"><i class="bi bi-telephone"></i></span>
+          <span class="footer-icon ms-2"><i class="bi bi-facebook"></i></span>
+          <span class="footer-icon ms-2"><i class="bi bi-instagram"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="help-lines">
+        <p>
+          <span class="line-icon">☎</span>
+          Need help? Our trainers are here: +91‑98765 43210
+        </p>
+        <p>
+          Fitness guidance, 24/7 — Call +91‑98765 43210
+        </p>
+        <p>
+          Questions about memberships? Reach us at +91‑98765 43210
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom text -->
+  <div class="contact-bottom">
+    <h3>We’re here to help your fitness glow!</h3>
+    <p>
+      Have questions about our training, activities, or nutrition advice?
+      Our team is happy to assist you.
+    </p>
+    <p class="small">
+      Our team is always ready to assist you. Whether you’re looking for course
+      recommendations, facing technical issues, or simply want to share your
+      thoughts — we’d love to hear from you.
+    </p>
+  </div>
+</section>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<footer class="site-footer">
+
+  <!-- Main footer -->
+  <div class="footer-main">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo.jpg" alt="Fitness Center">
+    </div>
+
+    <!-- About -->
+    <div class="footer-col">
+      <h4>About Us</h4>
+      <a href="#">Who We Are</a>
+      <a href="#">Our Mission</a>
+      <a href="#">How It Works</a>
+      <a href="#">Success</a>
+      <a href="#">Courses</a>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Browse</a>
+      <a href="#">Packages</a>
+      <a href="#">Categories</a>
+      <a href="#">Support</a>
+      <a href="#">Blog</a>
+    </div>
+
+    <!-- Feature -->
+    <div class="footer-col">
+      <h4>Feature</h4>
+      <a href="#">HIIT</a>
+      <a href="#">Strength Yoga</a>
+      <a href="#">Cardio</a>
+      <a href="#">Cycling</a>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact & Social</h4>
+      <p>123 saik Street, Chennai, TN</p>
+      <p>+91-7867980-688</p>
+      <p>Fitness@Fitnesscenter.com</p>
+      <div class="footer-contact-img">
+        <img src="images/footer.jpg" alt="Dumbbells">
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Fitness center. All rights reserved.</p>
+    <p>
+      <a href="#">Terms & Conditions</a> | 
+      <a href="#">Privacy Policy</a>
+    </p>
+  </div>
+  <div class="footer-follow">
+    <span class="follow-text">Follow Us On :</span>
+
+    <span class="footer-icon"><i class="bi bi-youtube"></i></span>
+    <span class="footer-icon"><i class="bi bi-google"></i></span>
+    <span class="footer-icon"><i class="bi bi-facebook"></i></span>
+    <span class="footer-icon"><i class="bi bi-twitter"></i></span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/header.js"></script>
+</body>
+</html>
+

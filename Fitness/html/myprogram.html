@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Vibeygifty</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/header.css">
+  <style>
+    :root {
+      --primary: #FF3B30;
+      --bg: #f7f8fc;
+      --green: #32c766;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: #111;
+    }
+
+    .wrapper {
+      max-width: 1100px;
+      margin: 30px auto 60px;
+      padding: 0 16px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 26px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    /* ---------- TOP SUMMARY ROW ---------- */
+
+    .top-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 26px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .premium-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+      padding: 18px 26px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-size: 13px;
+    }
+
+    .premium-left h2 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .premium-left .price {
+      font-weight: 700;
+      color: #2788ff;
+      margin-bottom: 8px;
+    }
+
+    .trial-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 4px;
+      background: #2788ff;
+      color: #fff;
+      font-size: 11px;
+    }
+
+    .mini-chart {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #888;
+    }
+
+    .premium-right ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .premium-right li {
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+      margin-bottom: 4px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .start-btn-wrap {
+      text-align: right;
+    }
+
+    .start-btn {
+      padding: 9px 26px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    /* ---------- MAIN PROGRAM SECTION ---------- */
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1.2fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .program-banner {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      font-size: 13px;
+    }
+
+    .program-banner img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .program-bottom {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px 14px;
+    }
+
+    .program-bottom h3 {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .program-bottom p {
+      margin: 2px 0;
+      font-size: 12px;
+    }
+
+    .stars {
+      margin-top: 6px;
+      font-size: 13px;
+    }
+
+    /* right description */
+
+    .program-info {
+      font-size: 13px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+      padding: 18px 22px 20px;
+    }
+
+    .program-info h2 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .program-info .desc {
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .program-info h3 {
+      font-size: 13px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .program-info ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .program-info li {
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .top-row {
+        grid-template-columns: 1fr;
+        row-gap: 18px;
+      }
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container-fluid py-2">
+        <a class="navbar-brand" href="#">
+            <img src="images/logo.jpg" alt="logo" class="logo-img">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="programs.html">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tracking.html">Tracking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="subscriptions.html">Subscriptions</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link " href="contact.html">Contact us</a></li>
+                </ul>
+
+            <!-- Search -->
+            <form class="d-flex mx-lg-4 search-box" style="min-width:290px;">
+                <input class="form-control me-2" type="search" placeholder="Search">
+                <button class="icon-btn" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+
+            <!-- Icons -->
+            <div id="user-section" class="d-flex align-items-center ms-3" style="position:relative;">
+                <img src="images/profile.png" id="profile-icon" class="profile-img" alt="Profile">
+                <button class="icon-btn" id="wishlist-btn"><i class="bi bi-heart"></i></button>
+                <button class="icon-btn" id="notify-btn"><i class="bi bi-bell"></i></button>
+            </div>
+
+        </div>
+    </div>
+</nav>
+<div id="notification-popup">
+    <span><b>program Notification Message</b> <br>
+       1. New Program Available <br>New program Alert! <br>Advanced fitneswellness Techniques is now live. Strat Learning.</span>
+    <button class="icon-btn" onclick="hideNotification()">✖️</button>
+</div>
+
+<div class="profile-dropdown" id="profile-dropdown">
+    <div class="dropdown-header">My Accounts</div>
+        <a href="personal.html">Personal Information</a>
+        <a href="myprogram.html">My Program</a>
+        <a href="password.html">Password Manager</a>
+        <a href="logout.html" id="logout-btn">Logout</a>
+</div>
+<div class="wrapper">
+  <header>My Program and subscription</header>
+
+  <!-- TOP SUMMARY -->
+  <section class="top-row">
+    <div class="premium-card" id="summaryCard">
+      <div class="premium-left">
+        <h2>Premium Plan</h2>
+        <div class="price">$39/Mon</div>
+        <div class="trial-tag">14 Days Free Trail</div>
+        <div class="mini-chart">[weight progress mini chart]</div>
+      </div>
+
+      <div class="premium-right">
+        <ul>
+          <li><span class="dot"></span><span>Access to advanced workouts</span></li>
+          <li><span class="dot"></span><span>Group challenges</span></li>
+          <li><span class="dot"></span><span>All Resources</span></li>
+          <li><span class="dot"></span><span>Nutrition tracking</span></li>
+          <li><span class="dot"></span><span>Trainer support</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="start-btn-wrap">
+      <a href="programs.html"><button class="start-btn">Start program</button></a>
+    </div>
+  </section>
+
+  <!-- MAIN PROGRAM DETAIL -->
+  <section class="main-grid">
+    <article class="program-banner">
+      <img src="images/program .jpg" alt="Weight loss program">
+      <div class="program-bottom">
+        <h3>Weight loss program</h3>
+        <p>30 days Duration Period</p>
+        <p>Rs.2,500/Month</p>
+        <p>Trainer : Sofiya thompson</p>
+        <div class="stars">★★★★★</div>
+      </div>
+    </article>
+
+    <article class="program-info">
+      <h2>The weight loss Program - 2025</h2>
+      <p class="desc">
+        Shed fat, boost energy, and build lifelong healthy habits with our expertly designed
+        Weight Loss Program. This plan is ideal for individuals aiming to burn calories efficiently,
+        tone their body, and stay motivated throughout their journey.
+      </p>
+
+      <h3>Whats:Included</h3>
+      <ul>
+        <li><span class="dot"></span><span>Daily Guided Workouts</span></li>
+        <li><span class="dot"></span><span>Nutrition &amp; Meal Plans</span></li>
+        <li><span class="dot"></span><span>Weekly Progress Tracking</span></li>
+        <li><span class="dot"></span><span>Motivational Challenges</span></li>
+        <li><span class="dot"></span><span>Expert Tips &amp; Coaching</span></li>
+      </ul>
+    </article>
+  </section>
+</div>
+<footer class="site-footer">
+
+  <!-- Main footer -->
+  <div class="footer-main">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo.jpg" alt="Fitness Center">
+    </div>
+
+    <!-- About -->
+    <div class="footer-col">
+      <h4>About Us</h4>
+      <a href="#">Who We Are</a>
+      <a href="#">Our Mission</a>
+      <a href="#">How It Works</a>
+      <a href="#">Success</a>
+      <a href="#">Courses</a>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Browse</a>
+      <a href="#">Packages</a>
+      <a href="#">Categories</a>
+      <a href="#">Support</a>
+      <a href="#">Blog</a>
+    </div>
+
+    <!-- Feature -->
+    <div class="footer-col">
+      <h4>Feature</h4>
+      <a href="#">HIIT</a>
+      <a href="#">Strength Yoga</a>
+      <a href="#">Cardio</a>
+      <a href="#">Cycling</a>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact & Social</h4>
+      <p>123 saik Street, Chennai, TN</p>
+      <p>+91-7867980-688</p>
+      <p>Fitness@Fitnesscenter.com</p>
+      <div class="footer-contact-img">
+        <img src="images/footer.jpg" alt="Dumbbells">
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Fitness center. All rights reserved.</p>
+    <p>
+      <a href="#">Terms & Conditions</a> | 
+      <a href="#">Privacy Policy</a>
+    </p>
+  </div>
+  <div class="footer-follow">
+    <span class="follow-text">Follow Us On :</span>
+
+    <span class="footer-icon"><i class="bi bi-youtube"></i></span>
+    <span class="footer-icon"><i class="bi bi-google"></i></span>
+    <span class="footer-icon"><i class="bi bi-facebook"></i></span>
+    <span class="footer-icon"><i class="bi bi-twitter"></i></span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/header.js"></script>
+<script>
+  // Optional: fill premium card from localStorage selectedProgram
+  (function () {
+    const data = JSON.parse(localStorage.getItem('selectedProgram') || 'null');
+    if (!data) return;
+    const card = document.getElementById('summaryCard');
+    card.querySelector('.premium-left h2').textContent = data.name;
+    card.querySelector('.premium-left .price').textContent =
+      data.price.replace('Rupees','Rs.');
+  })();
+
+
+</script>
+
+</body>
+</html>

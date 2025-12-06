@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Vibeygifty</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/header.css">
+  <style>
+    :root {
+      --primary: #FF3B30;
+      --bg: #f7f8fc;
+      --green: #32c766;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+    }
+
+    /* ---------- TOP + LEFT BIG IMAGE LAYOUT ---------- */
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    .left-big-image {
+      background: #000;
+      position: relative;
+    }
+    .left-big-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* filter toggle button on top of image */
+
+    .filter-toggle-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #000;
+      background: #ffffff;
+      padding: 6px 10px;
+      border-radius: 4px;
+    }
+    .filter-toggle-bar span.icon {
+      font-size: 14px;
+    }
+    .filter-toggle-bar button {
+      margin-left: auto;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    /* ---------- RIGHT SIDE: FILTER PANEL + CARDS ---------- */
+
+    .right-area {
+      padding: 18px 26px 40px;
+      overflow-y: auto;
+    }
+
+    .filter-panel {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 18px 16px;
+      border-radius: 4px;
+      margin-bottom: 18px;
+      display: none; /* initially hidden */
+    }
+    .filter-panel.visible {
+      display: block;
+    }
+
+    .filter-panel h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    .filter-group {
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .filter-group h4 {
+      font-size: 13px;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    .filter-option {
+      display: block;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+    #filterSubmit {
+      margin-top: 8px;
+      padding: 8px 18px;
+      border-radius: 4px;
+      border: none;
+      background: #fff;
+      color: #333;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Cards grid – 3 x 3 look */
+
+    .programs-area h1 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .program-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.08);
+      overflow: hidden;
+      position: relative;
+      font-size: 12px;
+    }
+    .program-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 10px 12px 12px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .card-meta { margin-bottom: 2px; }
+    .card-meta span { display: block; }
+    .price-text {
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .btn-subscribe {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .heart {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      color: #999;
+      background: #fff;
+    }
+    .heart.active {
+      background: #ffe6e3;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .ribbon {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #ff6c5c;
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .left-big-image {
+        height: 260px;
+      }
+      .right-area {
+        padding-inline: 16px;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container-fluid py-2">
+        <a class="navbar-brand" href="#">
+            <img src="images/logo.jpg" alt="logo" class="logo-img">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="programs.html">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tracking.html">Tracking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="subscriptions.html">Subscriptions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link " href="contact.html">Contact us</a></li>
+                </ul>
+
+            <!-- Search -->
+            <form class="d-flex mx-lg-4 search-box" style="min-width:290px;">
+                <input class="form-control me-2" type="search" placeholder="Search">
+                <button class="icon-btn" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+
+            <!-- Icons -->
+            <div id="user-section" class="d-flex align-items-center ms-3" style="position:relative;">
+                <img src="images/profile.png" id="profile-icon" class="profile-img" alt="Profile">
+                <button class="icon-btn" id="wishlist-btn"><i class="bi bi-heart"></i></button>
+                <button class="icon-btn" id="notify-btn"><i class="bi bi-bell"></i></button>
+            </div>
+
+        </div>
+    </div>
+</nav>
+<div id="notification-popup">
+    <span><b>program Notification Message</b> <br>
+       1. New Program Available <br>New program Alert! <br>Advanced fitneswellness Techniques is now live. Strat Learning.</span>
+    <button class="icon-btn" onclick="hideNotification()">✖️</button>
+</div>
+
+<div class="profile-dropdown" id="profile-dropdown">
+    <div class="dropdown-header">My Accounts</div>
+        <a href="personal.html">Personal Information</a>
+        <a href="myprogram.html">My Program</a>
+        <a href="password.html">Password Manager</a>
+        <a href="logout.html" id="logout-btn">Logout</a>
+</div>
+<div class="layout">
+
+<div class="left-big-image">
+    <img src="images/filter.jpg" alt="Fitness banner">
+
+    <div class="filter-toggle-bar">
+      <span class="icon">☰</span>
+      <span>Filter Categories</span>
+      <button id="toggleFilter">Open</button>
+    </div>
+  </div>
+
+  <!-- RIGHT: filter panel + cards -->
+  <div class="right-area">
+    <section class="filter-panel" id="filterPanel">
+      <h3>Filter Categories</h3>
+
+      <div class="filter-group">
+        <h4>Types of Program</h4>
+        <label class="filter-option"><input type="checkbox" class="filter-input" data-type="weight-loss"> Weight loss</label>
+        <label class="filter-option"><input type="checkbox" class="filter-input" data-type="muscle-gain"> Muscle gain</label>
+        <label class="filter-option"><input type="checkbox" class="filter-input" data-type="strength"> Strength training</label>
+        <label class="filter-option"><input type="checkbox" class="filter-input" data-type="yoga"> Yoga</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Duration</h4>
+        <label class="filter-option"><input type="checkbox" class="filter-duration" data-duration="6weeks"> 6 weeks</label>
+        <label class="filter-option"><input type="checkbox" class="filter-duration" data-duration="4weeks"> 4 weeks</label>
+        <label class="filter-option"><input type="checkbox" class="filter-duration" data-duration="8weeks"> 8 weeks</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Subscription Type</h4>
+        <label class="filter-option"><input type="checkbox" class="filter-plan" data-plan="basic"> Basic plan</label>
+        <label class="filter-option"><input type="checkbox" class="filter-plan" data-plan="premium"> Premium plan</label>
+        <label class="filter-option"><input type="checkbox" class="filter-plan" data-plan="standard"> Standard plan</label>
+      </div>
+
+      <button id="filterSubmit">Submit</button>
+    </section>
+
+    <section class="programs-area">
+      <h1>Programs</h1>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+  </div>
+</div>
+<footer class="site-footer">
+
+  <!-- Main footer -->
+  <div class="footer-main">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo.jpg" alt="Fitness Center">
+    </div>
+
+    <!-- About -->
+    <div class="footer-col">
+      <h4>About Us</h4>
+      <a href="#">Who We Are</a>
+      <a href="#">Our Mission</a>
+      <a href="#">How It Works</a>
+      <a href="#">Success</a>
+      <a href="#">Courses</a>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Browse</a>
+      <a href="#">Packages</a>
+      <a href="#">Categories</a>
+      <a href="#">Support</a>
+      <a href="#">Blog</a>
+    </div>
+
+    <!-- Feature -->
+    <div class="footer-col">
+      <h4>Feature</h4>
+      <a href="#">HIIT</a>
+      <a href="#">Strength Yoga</a>
+      <a href="#">Cardio</a>
+      <a href="#">Cycling</a>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact & Social</h4>
+      <p>123 saik Street, Chennai, TN</p>
+      <p>+91-7867980-688</p>
+      <p>Fitness@Fitnesscenter.com</p>
+      <div class="footer-contact-img">
+        <img src="images/footer.jpg" alt="Dumbbells">
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Fitness center. All rights reserved.</p>
+    <p>
+      <a href="#">Terms & Conditions</a> | 
+      <a href="#">Privacy Policy</a>
+    </p>
+  </div>
+  <div class="footer-follow">
+    <span class="follow-text">Follow Us On :</span>
+
+    <span class="footer-icon"><i class="bi bi-youtube"></i></span>
+    <span class="footer-icon"><i class="bi bi-google"></i></span>
+    <span class="footer-icon"><i class="bi bi-facebook"></i></span>
+    <span class="footer-icon"><i class="bi bi-twitter"></i></span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/header.js"></script>
+<script src="js/program.js"></script>
+
+</body>
+</html>
